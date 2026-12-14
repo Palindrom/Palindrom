@@ -7,6 +7,5 @@
 ## Binds client side view models to server side view models using JSON-Patch and HTTP PATCH/WebSocket.
 
 
-[![Build Status](https://travis-ci.org/Palindrom/Palindrom.svg?branch=master)](https://travis-ci.org/Palindrom/Palindrom)
 [![npm version](https://badge.fury.io/js/palindrom.svg)](https://badge.fury.io/js/palindrom)
 [![MIT](https://badges.frapsoft.com/os/mit/mit.svg?v=102)](https://opensource.org/licenses/MIT)

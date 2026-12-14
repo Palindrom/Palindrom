@@ -25,7 +25,7 @@ npm publish
 
 ### Testing
 
-You can test Palindrom using three methods depending on your need (what you've modified):
+You can test Palindrom using two methods depending on your need (what you've modified):
 
 1. **CLI testing:** it is perfect for testing Palindrom only (as opposed to testing Palindrom + PalindromDOM). It's the fastest and the easiest to run, all you need to do is run:
 
@@ -33,23 +33,10 @@ You can test Palindrom using three methods depending on your need (what you've m
 npm run test-node
 ```
 
-2. **Local browser testing:** This allows you to test (Palindrom + PalindromDOM), you can run it by following steps 4, 5, and 6 from [Development section](#Development).
-
-3. **SauceLabs CLI Testing:** This runs in the CLI, but it needs SauceLabs credentials, and Selenium needs to be running, to run it:
-
-    1. Install [Sauce Connect](https://wiki.saucelabs.com/display/DOCS/Sauce+Connect+Proxy).
-
-    2. Add your `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` environment variables to your machine.
-
-    3. Connect to SauceLabs using the command
-     `sc /u %SAUCE_USERNAME% /k %SAUCE_ACCESS_KEY%` where `sc` is the executable you get when you download **Sauce Connect**.
-
-    4. Start a web server `npm run serve`
-
-    5. In project's root folder, run `npm run test-sauce`
+2. **Browser testing:** This allows you to test (Palindrom + PalindromDOM), you can run it by following steps 4, 5, and 6 from [Development section](#Development). Run it in every browser you want to support; there is no automated browser run at the moment.
 
 
-To run all CLI tests together, run:
+To build and run the CLI tests together, run:
 
 ```sh
 npm run test
