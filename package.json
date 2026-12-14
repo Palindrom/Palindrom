@@ -12,7 +12,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git://github.com/Palindrom/Palindrom.git"
+    "url": "git+https://github.com/Palindrom/Palindrom.git"
   },
   "bugs": {
     "url": "https://github.com/Palindrom/Palindrom/issues"
@@ -28,28 +28,16 @@
     "dist/*",
     "src/*"
   ],
-  "licenses": [
-    {
-      "type": "MIT",
-      "url": "http://www.opensource.org/licenses/MIT"
-    }
-  ],
   "dependencies": {
-    "events": "^3.0.0",
     "fast-json-patch": "^3.0.0-1",
     "json-patch-ot": "^3.0.0-0",
     "json-patch-ot-agent": "^2.0.0-rc.1",
     "jsonpatcherproxy": "^0.1.0-0",
     "node-fetch": "^2.6.0",
-    "url": "^0.11.0",
     "websocket": "^1.0.29"
   },
   "devDependencies": {
-    "@webcomponents/webcomponentsjs": "^2.2.10",
-    "bluebird": "^3.7.1",
-    "bluebird-retry": "^0.11.0",
     "chai": "^4.2.0",
-    "colors": "^1.4.0",
     "fetch-mock": "^8.0.0",
     "mocha": "^6.2.0",
     "mock-socket": "^9.0.0",
@@ -58,8 +46,6 @@
     "rollup-plugin-node-globals": "^1.4.0",
     "rollup-plugin-node-resolve": "^5.2.0",
     "rollup-plugin-terser": "^5.1.2",
-    "saucelabs": "^3.0.1",
-    "selenium-webdriver": "^3.6.0",
     "serve": "^11.1.0",
     "sinon": "^7.4.2",
     "sinon-chai": "^3.3.0"
@@ -67,10 +53,9 @@
   "scripts": {
     "version": "node ./bump-version.js && rollup --config && git add -A",
     "serve": "serve",
-    "test": "npm run build && npm run test-node && npm run test-sauce",
-    "test-sauce": "node test/Sauce/Runner.js",
-    "test-node": " mocha --experimental-modules --delay test/mocha-run.cjs",
-    "test-node:debug": " mocha --inspect-brk --experimental-modules --delay test/mocha-run.cjs",
+    "test": "npm run build && npm run test-node",
+    "test-node": "mocha --delay test/mocha-run.cjs",
+    "test-node:debug": "mocha --inspect-brk --delay test/mocha-run.cjs",
     "build-watch": "rollup --config  --watch",
     "build": "rollup --config"
   }
