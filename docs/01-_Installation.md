@@ -2,25 +2,7 @@
 
 The library comes in two flavours: `Palindrom` and `PalindromDOM`. The difference is explained on the [`PalindromDOM` page](04-_PalindromDOM.md).
 
-#### You can install the library using [Bower](http://bower.io/) or [NPM](http://npmjs.com/):
-
-##### Bower:
-
-```sh
-bower install Palindrom --save
-```
-
-Then add source to your HTML:
-
-```html
-<!-- include a bundle with Palindrom global object -->
-<script src="bower_components/Palindrom/dist/palindrom.min.js"></script>
-<!-- or, include a bundle with PalindromDOM global object -->
-<script src="bower_components/Palindrom/dist/palindrom-dom.min.js"></script>
-```
-See [Dependencies page](06-_Dependencies.md) for details about what's in the bundles.
-
-##### NPM:
+#### You can install the library using [NPM](http://npmjs.com/):
 
 ```sh
 npm install palindrom --save
@@ -34,6 +16,18 @@ import { Palindrom } from 'palindrom';
 // or, import PalindromDOM constructor
 import { PalindromDOM } from 'palindrom';
 ```
+
+##### Script tag:
+
+The package also contains bundles that define globals, for pages without modules:
+
+```html
+<!-- include a bundle with Palindrom global object -->
+<script src="node_modules/palindrom/dist/palindrom.min.js"></script>
+<!-- or, include a bundle with PalindromDOM global object -->
+<script src="node_modules/palindrom/dist/palindrom-dom.min.js"></script>
+```
+See [Dependencies page](06-_Dependencies.md) for details about what's in the bundles.
 
 ##### GitHub:
 
