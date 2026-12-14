@@ -60,8 +60,8 @@
     "version": "node ./bump-version.js && rollup --config && git add -A",
     "serve": "serve",
     "test": "npm run build && npm run test-node",
-    "test-node": " mocha --experimental-modules --delay test/mocha-run.cjs",
-    "test-node:debug": " mocha --inspect-brk --experimental-modules --delay test/mocha-run.cjs",
+    "test-node": "mocha --delay test/mocha-run.cjs",
+    "test-node:debug": "mocha --inspect-brk --delay test/mocha-run.cjs",
     "build-watch": "rollup --config  --watch",
     "build": "rollup --config"
   }
