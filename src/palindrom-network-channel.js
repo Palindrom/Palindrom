@@ -1,11 +1,5 @@
 import { PalindromError, PalindromConnectionError } from './palindrom-errors.js';
 import { Heartbeat, NoHeartbeat } from './heartbeat.js';
-/* this package will be empty in the browser bundle,
-and will import https://www.npmjs.com/package/websocket in node */
-import nodeFetch from 'node-fetch';
-import importedWebSocket from 'websocket';
-// unify global object, to read widow and injected mocks for fetch and WebSocket in the same fashion
-const glob = typeof globalThis !== 'undefined' && globalThis || typeof window !== 'undefined' && window || typeof global !== 'undefined' && global;
 
 
 const CLIENT = 'Client';
@@ -187,11 +181,8 @@ export default class PalindromNetworkChannel {
         const upgradeURL = this.wsUrl;
 
         this.closeConnection();
-        // use injected/mocked socket if available
-        let  isomorphicWebSocket =  glob.WebSocket || importedWebSocket;
-        // in node, WebSocket will have `w3cwebsocket` prop. In the browser it won't
-        isomorphicWebSocket =  isomorphicWebSocket.w3cwebsocket || isomorphicWebSocket;
-        this._ws = new isomorphicWebSocket(upgradeURL);
+        // read at call time, so mocks injected into `globalThis` are used
+        this._ws = new globalThis.WebSocket(upgradeURL);
         this._ws.onopen = event => {
             this.onStateChange(this._ws.readyState, upgradeURL);
             onSocketOpenCallback && onSocketOpenCallback(event);
@@ -388,9 +379,8 @@ export default class PalindromNetworkChannel {
 
         this.onSend(data, url, method);
 
-        const isomorphicFetch = glob.fetch || nodeFetch;
-
-        const response = await isomorphicFetch(url, config);
+        // read at call time, so mocks injected into `globalThis` are used
+        const response = await globalThis.fetch(url, config);
         const dataPromise = response.json();
 
         return dataPromise

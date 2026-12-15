@@ -20,13 +20,10 @@ const plugins = [
     nodeResolve({browser: true}),
     nodeGlobals()
 ];
-// use native browser `fetch` and `WebSocket` instead of packages used in NodeJS
 const globals = {
-    'node-fetch': 'fetch',
-    'websocket': 'WebSocket',
     'module': 'window'
 }
-const external = ['websocket', 'node-fetch', 'module'];
+const external = ['module'];
 // bundle for browser, export all named exports
 const output = {
     format: 'iife',
